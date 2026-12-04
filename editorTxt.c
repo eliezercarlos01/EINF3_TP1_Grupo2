@@ -57,27 +57,187 @@ Editor * criarEditor(void)
 
 void destruirEditor(Editor *e)
 {
+    Linha *atualLine;
+    Linha *nextLine;
 
+    if (e == NULL)
+    {
+        return;
+    }
+
+    atualLine = e->primeiraLinha;
+    while (atualLine != NULL)
+    {
+        nextLine = atualLine->deBaixo;
+        free(atualLine);
+        atualLine = nextLine;
+    }
+
+    resetUltimaAccao(e);
+    free(e);
 }
 
 int inserirAcima(Editor *e, char *txt)
 {
-    return 0;
+    Linha *novaLine;
+    Linha *linhaDoCursor;
+
+    if (e == NULL || txt == NULL)
+    {
+        return 0;
+    }
+
+    novaLine = criarLinha(txt);
+    if (novaLine == NULL)
+    {
+        return 0;
+    }
+
+    resetUltimaAccao(e);
+    linhaDoCursor = e->linhaCursor;
+    e->cursorAntes = linhaDoCursor;
+
+    if (linhaDoCursor == NULL)
+    {
+        e->primeiraLinha = novaLine;
+    }
+    else
+    {
+        novaLine->deBaixo = linhaDoCursor;
+        novaLine->deCima = linhaDoCursor->deCima;
+
+        if (linhaDoCursor->deCima != NULL)
+        {
+            linhaDoCursor->deCima->deBaixo = novaLine;
+        }
+        else
+        {
+            e->primeiraLinha = novaLine;
+        }
+
+        linhaDoCursor->deCima = novaLine;
+    }
+
+    e->linhaCursor = novaLine;
+    e->totalLinhas++;
+    e->ultimaAccao = INSERCAO;
+    e->linhaMexida = novaLine;
+
+    return 1;
 }
 
-int inserirAbaixo(Editor *e,char *txt)
+int inserirAbaixo(Editor *e, char *txt)
 {
-    return 0;
+    Linha *novaLine;
+    Linha *linhaDoCursor;
+
+    if (e == NULL || txt == NULL)
+    {
+        return 0;
+    }
+
+    novaLine = criarLinha(txt);
+    if (novaLine == NULL)
+    {
+        return 0;
+    }
+
+    resetUltimaAccao(e);
+    linhaDoCursor = e->linhaCursor;
+    e->cursorAntes = linhaDoCursor;
+
+    if (linhaDoCursor == NULL)
+    {
+        e->primeiraLinha = novaLine;
+    }
+    else
+    {
+        novaLine->deCima = linhaDoCursor;
+        novaLine->deBaixo = linhaDoCursor->deBaixo;
+
+        if (linhaDoCursor->deBaixo != NULL)
+        {
+            linhaDoCursor->deBaixo->deCima = novaLine;
+        }
+
+        linhaDoCursor->deBaixo = novaLine;
+    }
+
+    e->linhaCursor = novaLine;
+    e->totalLinhas++;
+    e->ultimaAccao = INSERCAO;
+    e->linhaMexida = novaLine;
+
+    return 1;
 }
 
 void imprimir(Editor *e)
 {
+    Linha *atualLine;
+    int numLinha = 1;
 
+    if (e == NULL)
+    {
+        return;
+    }
+
+    printf("\n========== EDITOR ==========\n");
+    printf("Linhas: %d\n\n", e->totalLinhas);
+
+    if (e->primeiraLinha == NULL)
+    {
+        printf("   Nada escrito ainda.\n");
+    }
+
+    atualLine = e->primeiraLinha;
+    while (atualLine != NULL)
+    {
+        if (atualLine == e->linhaCursor)
+        {
+            printf(" > %d | %s\n", numLinha, atualLine->texto);
+        }
+        else
+        {
+            printf("   %d | %s\n", numLinha, atualLine->texto);
+        }
+
+        atualLine = atualLine->deBaixo;
+        numLinha++;
+    }
+
+    printf("============================\n");
 }
 
 int deleteLinhaActual(Editor *e)
 {
-    return 0;
+    Linha *linhaOut;
+
+    if (e == NULL || e->linhaCursor == NULL)
+    {
+        return 0;
+    }
+
+    linhaOut = e->linhaCursor;
+    resetUltimaAccao(e);
+
+    tirarLinhaDaLista(e, linhaOut);
+
+    if (linhaOut->deBaixo != NULL)
+    {
+        e->linhaCursor = linhaOut->deBaixo;
+    }
+    else
+    {
+        e->linhaCursor = linhaOut->deCima;
+    }
+
+    e->totalLinhas--;
+
+    e->ultimaAccao = REMOCAO;
+    e->linhaMexida = linhaOut;
+    e->cursorAntes = linhaOut;
+
+    return 1;
 }
 
 int desfazer(Editor *e)
