@@ -5,7 +5,7 @@
 
 int main(){
 setlocale(LC_ALL, "");     
-printf("CAISTE\n");
+
   
     Editor *edt = criarEditor();
       if(edt==NULL){
