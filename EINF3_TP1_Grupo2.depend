@@ -1,0 +1,14 @@
+# depslib dependency file v1.0
+1796402555 source:c:\users\mixag\desktop\ed1\einf3_tp1_grupo2\editortxt.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"editorTxt.h"
+
+1796404568 c:\users\mixag\desktop\ed1\einf3_tp1_grupo2\editortxt.h
+
+1796402555 source:c:\users\mixag\desktop\ed1\einf3_tp1_grupo2\main.c
+	<stdio.h>
+	<stdlib.h>
+	"editorTxt.h"
+
