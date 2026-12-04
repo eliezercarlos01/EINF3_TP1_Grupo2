@@ -321,5 +321,17 @@ int duplicarLinhaActual(Editor *e)
 
 int switchComLinhaSeguinte(Editor * e)
 {
-    return 0;
+    char aux[MAXIMO_DE_TEXTO];
+      if(e== NULL || e->linhaCursor==NULL|| e->linhaCursor->deBaixo == NULL){
+          return 0;
+      } 
+    strcpy(aux, e->linhaCursor->texto);
+    strcpy(e->linhaCursor->texto, e->linhaCursor->deBaixo->texto);
+    strcpy(e->linhaCursor->deBaixo->texto, aux);
+
+    e->linhaCursor= e->linhaCursor->deBaixo;
+    
+          
+    
+    return 1;
 }
