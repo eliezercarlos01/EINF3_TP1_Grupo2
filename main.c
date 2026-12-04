@@ -81,7 +81,7 @@ printf("CAISTE\n");
          }
          break;
      case 9:
-         if (1desfazer(edt)) {
+         if (!desfazer(edt)) {
              printf("Operação não é possível (nada para desfazer).\n");
          }
          break;
