@@ -52,7 +52,21 @@ void tirarLinhaDaLista(Editor *e, Linha *linhaOut)
 
 Editor * criarEditor(void)
 {
-    Editor *e = malloc(sizeof(Editor));
+    Editor *novoEditor = malloc(sizeof(Editor));
+
+    if (novoEditor == NULL)
+    {
+        return NULL;
+    }
+
+    novoEditor->primeiraLinha = NULL;
+    novoEditor->linhaCursor = NULL;
+    novoEditor->totalLinhas = 0;
+    novoEditor->ultimaAccao = SEM_INS;
+    novoEditor->linhaMexida = NULL;
+    novoEditor->cursorAntes = NULL;
+
+    return novoEditor;
 }
 
 void destruirEditor(Editor *e)
@@ -242,7 +256,47 @@ int deleteLinhaActual(Editor *e)
 
 int desfazer(Editor *e)
 {
-    return 0;
+    Linha *linhaUndo;
+
+    if (e == NULL || e->ultimaAccao == SEM_INS || e->linhaMexida == NULL)
+    {
+        return 0;
+    }
+
+    linhaUndo = e->linhaMexida;
+
+    if (e->ultimaAccao == INSERCAO)
+    {
+        tirarLinhaDaLista(e, linhaUndo);
+        free(linhaUndo);
+        e->totalLinhas--;
+        e->linhaCursor = e->cursorAntes;
+    }
+    else if (e->ultimaAccao == REMOCAO)
+    {
+        if (linhaUndo->deCima != NULL)
+        {
+            linhaUndo->deCima->deBaixo = linhaUndo;
+        }
+        else
+        {
+            e->primeiraLinha = linhaUndo;
+        }
+
+        if (linhaUndo->deBaixo != NULL)
+        {
+            linhaUndo->deBaixo->deCima = linhaUndo;
+        }
+
+        e->totalLinhas++;
+        e->linhaCursor = linhaUndo;
+    }
+
+    e->ultimaAccao = SEM_INS;
+    e->linhaMexida = NULL;
+    e->cursorAntes = NULL;
+
+    return 1;
 }
 
 int moverParaCima(Editor *e)
