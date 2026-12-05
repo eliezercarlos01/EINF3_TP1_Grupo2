@@ -309,7 +309,7 @@ int moverParaCima(Editor *e)
 
 int moverParaBaixo(Editor *e)
 {
-    if (e == NULL || e->linhaCursor-> == NULL || e->linhaCursor->deBaixo == NULL)
+    if (e == NULL || e->linhaCursor == NULL || e->linhaCursor->deBaixo == NULL)
         return 0;
     e->linhaCursor = e->linhaCursor->deBaixo;
     return 1;
@@ -336,14 +336,14 @@ int switchComLinhaSeguinte(Editor * e)
     char aux[MAXIMO_DE_TEXTO];
       if(e== NULL || e->linhaCursor==NULL|| e->linhaCursor->deBaixo == NULL){
           return 0;
-      } 
+      }
     strcpy(aux, e->linhaCursor->texto);
     strcpy(e->linhaCursor->texto, e->linhaCursor->deBaixo->texto);
     strcpy(e->linhaCursor->deBaixo->texto, aux);
 
     e->linhaCursor= e->linhaCursor->deBaixo;
-    
-          
-    
+
+
+
     return 1;
 }
