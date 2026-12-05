@@ -301,22 +301,34 @@ int desfazer(Editor *e)
 
 int moverParaCima(Editor *e)
 {
-    return 0;
+    if (e==NULL || e->linhaCursor == NULL|| e->linhaCursor->deCima==NULL)
+       return 0;
+    e->linhaCursor = e->linhaCursor->deCima;
+    return 1;
 }
 
 int moverParaBaixo(Editor *e)
 {
-    return 0;
+    if (e == NULL || e->linhaCursor-> == NULL || e->linhaCursor->deBaixo == NULL)
+        return 0;
+    e->linhaCursor = e->linhaCursor->deBaixo;
+    return 1;
 }
 
 int editarLinhaActual(Editor *e, char *txt)
 {
-    return 0;
+    if (e == NULL || e->linhaCursor == NULL || txt == NULL)
+        return 0;
+    strncpy(e->linhaCursor->texto, txt, MAXIMO_DE_TEXTO - 1);
+    e->linhaCursor->texto[MAXIMO_DE_TEXTO - 1] = '\0';
+    return 1;
 }
 
 int duplicarLinhaActual(Editor *e)
 {
-    return 0;
+    if (e == NULL || e->linhaCursor == NULL)
+        return 0;
+    return inserirAbaixo(e, e->linhaCursor->texto);
 }
 
 int switchComLinhaSeguinte(Editor * e)
